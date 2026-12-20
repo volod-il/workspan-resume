@@ -1,0 +1,444 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Ilya Volodarsky - Senior Growth Marketing Manager (interactive resume)</title>
+<meta name="theme-color" content="#010f30">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap">
+<style>
+
+:root{
+  --brand:#1358e2;      /* Quantropi purple (favicon dominant colour) */
+  --ink:#010f30;        /* Quantropi dark navy (site section backgrounds) */
+  --accent:#6840ff;     /* Quantropi light blue (logo) */
+  --muted:#3d4e60;      /* Quantropi slate (most-used text colour in site CSS) */
+  --tint:#f1f0fa;       /* Quantropi pale lavender section background */
+  --rule:#e4e0f5;
+  --bg:#ffffff;
+  --radius:10px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Source Sans 3","Source Sans Pro",Arial,Helvetica,sans-serif;overflow-x:hidden}
+.sr-only{position:absolute!important;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+a{color:var(--brand)}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;cursor:pointer;text-align:left}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:4px}
+.site-header :focus-visible{outline-color:#fff}
+.cta:focus-visible{outline:3px solid var(--ink);outline-offset:4px}
+
+.site-header{background:var(--ink);color:#fff;border-bottom:6px solid var(--brand);box-shadow:inset 0 -10px 0 var(--accent)}
+.wrap{max-width:820px;margin:0 auto;padding:0 20px}
+.site-header .wrap{padding-top:32px;padding-bottom:26px}
+.site-header h1,.headline{font-family:"Source Serif 4","GT Super Display",Georgia,serif}
+.site-header h1{margin:0;font-size:2rem;line-height:1.15;letter-spacing:.2px}
+.headline{margin:6px 0 0;font-size:1.35rem;font-weight:600;color:#fff}
+.loc{margin:6px 0 0;color:#e3f3ff}
+.contact-line{overflow-wrap:anywhere}
+.contact-line a{color:inherit}
+main{padding-bottom:24px}
+section{margin-top:30px}
+h2{margin:0 0 12px;font-size:1.125rem;font-family:"Source Serif 4","GT Super Display",Georgia,serif;letter-spacing:.08em;text-transform:uppercase;color:var(--brand);border-bottom:2px solid var(--brand);padding-bottom:6px}
+.summary p{margin:0 0 10px}
+.toolbar{display:flex;justify-content:flex-end;align-items:center;gap:12px;margin-top:22px}
+.hint{font-style:italic;font-size:.875rem}
+.toolbar .hint{margin:0 auto 0 0;color:var(--muted)}
+.btn-toggle{min-height:44px;padding:0 18px;border:2px solid var(--brand);border-radius:999px;color:var(--brand);font-weight:700;background:#fff}
+.btn-toggle:hover{background:var(--tint)}
+
+ul.bullets{list-style:none;margin:0;padding:0}
+ul.bullets>li{border-bottom:1px solid var(--rule)}
+ul.bullets>li:last-child{border-bottom:0}
+.bullet,.bullet-static{display:grid;grid-template-columns:1fr;align-items:start;width:100%;min-height:44px;padding:10px 0 10px 18px;position:relative;text-align:left}
+.bullet-static{grid-template-columns:1fr;padding-right:0}
+.bullet-static::before{content:"";position:absolute;left:2px;top:1.2em;width:7px;height:7px;border-radius:50%;background:var(--brand)}
+/* Dec 17: expandable bullets use a left > marker (points down when open); right-side chevrons removed */
+.bullet::before{content:"";position:absolute;left:5px;top:calc(10px + .775em - 4.5px);width:9px;height:9px;box-sizing:border-box;border-top:2.5px solid var(--brand);border-right:2.5px solid var(--brand);transform:rotate(45deg);transform-origin:50% 50%;transition:transform .25s ease}
+.bullet[aria-expanded="true"]::before{transform:rotate(135deg)}
+.bullet:hover .btext{text-decoration:underline;text-decoration-color:var(--brand);text-underline-offset:3px}
+.story-wrap{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .3s ease,visibility .3s}
+.story-wrap.open{grid-template-rows:1fr;visibility:visible}
+.story-inner{overflow:hidden}
+.story{margin:0 0 12px 18px;padding:12px 14px;background:var(--tint);border-left:4px solid var(--brand);border-radius:0 var(--radius) var(--radius) 0;color:var(--ink)}
+.metric{white-space:nowrap;font-variant-numeric:tabular-nums}
+.metric-vis{font-weight:700}
+
+.role{margin-top:22px}
+.role-head{display:flex;justify-content:space-between;gap:4px 16px;align-items:baseline;flex-wrap:wrap}
+.role-title{margin:0;font-size:1.0625rem}
+.role-title .co{color:var(--brand)}
+.role-meta{margin:0;color:var(--muted);text-align:right}
+.role-note{margin:0;color:var(--muted)}
+.intro{margin:6px 0 4px}
+
+.skills dl{margin:0}
+.skills dt{font-weight:700;margin-top:12px}
+.skills ul{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.skills li{padding:4px 10px;border:1px solid var(--rule);border-radius:999px;background:#fff}
+.plain-list{margin:0;padding-left:20px}
+
+.recs{--gap:0px}
+.carousel{position:relative}
+.viewport{display:flex;align-items:flex-start;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.viewport::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;min-width:0;scroll-snap-align:start;scroll-snap-stop:always;padding:0 2px}
+.card{background:var(--tint);border-left:4px solid var(--brand);border-radius:0 var(--radius) var(--radius) 0;padding:14px 16px}
+.qtoggle{display:block;width:100%;min-height:44px}
+.qtoggle .qshort{display:block;font-size:1.125rem;line-height:1.5}
+.qtoggle[aria-expanded="true"] .qshort{display:none}
+.qmore{display:inline-flex;align-items:center;gap:6px;min-height:44px;color:var(--brand);font-weight:700}
+.qmore svg{width:18px;height:18px;transition:transform .25s}
+.qtoggle[aria-expanded="true"] .qmore svg{transform:rotate(180deg)}
+.qfull-wrap{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .3s ease,visibility .3s}
+.qfull-wrap.open{grid-template-rows:1fr;visibility:visible}
+.qfull-inner{overflow:hidden}
+.qfull p{margin:0 0 10px;font-size:1.0625rem}
+.qfull p.gap::before{content:"… ";color:var(--muted)}
+.attr{margin:8px 0 0;font-weight:700}
+.attr span{font-weight:400;color:var(--muted)}
+.cnav{display:flex;align-items:center;justify-content:center;gap:4px;margin-top:8px}
+.arrow{width:44px;height:44px;border-radius:50%;border:2px solid var(--brand);color:var(--brand);display:flex;align-items:center;justify-content:center;background:#fff}
+.arrow:disabled{opacity:.35;cursor:default}
+.arrow svg{width:22px;height:22px}
+.dot{width:44px;height:44px;display:flex;align-items:center;justify-content:center}
+.dot::before{content:"";width:12px;height:12px;border-radius:50%;border:2px solid var(--brand);background:#fff}
+.dot[aria-current="true"]::before{background:var(--brand)}
+
+.contact{margin-top:36px;text-align:center}
+.cta{display:flex;align-items:center;justify-content:center;width:100%;max-width:420px;margin:0 auto;min-height:56px;padding:0 28px;background:var(--brand);color:#fff;font-weight:700;font-size:1.125rem;text-decoration:none;border-radius:12px;box-shadow:0 2px 0 rgba(1,15,48,.25)}
+.cta:hover{background:#0a1a52}
+footer{border-top:1px solid var(--rule);margin-top:30px;padding:16px 0 28px;color:var(--muted);font-size:.875rem;text-align:center}
+
+@media (max-width:640px){
+  .wrap{padding:0 16px}
+  .site-header h1{font-size:1.75rem}
+  .role-head{display:block}
+  .role-meta{text-align:left}
+  .toolbar{flex-direction:column;align-items:stretch}
+  .toolbar .hint{margin:0}
+  .btn-toggle{width:100%;text-align:center}
+  .story{margin-left:0}
+  .qtoggle .qshort{font-size:1.0625rem}
+  footer{font-size:1rem}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none!important;scroll-behavior:auto!important}
+}
+@media print{
+  body{font-size:11pt}
+  .site-header{background:#fff;color:var(--ink);border-bottom:3px solid var(--brand)}
+  .site-header h1,.headline,.loc{color:var(--ink)}
+  .toolbar,.cnav,.cta,.contact,.hint,.chev,.qmore{display:none!important}
+  .story-wrap,.qfull-wrap{grid-template-rows:1fr!important;visibility:visible!important}
+  .bullet{grid-template-columns:1fr}
+  .viewport{display:block;overflow:visible}
+  .slide{break-inside:avoid;margin-bottom:8px}
+  .qtoggle .qshort{display:none!important}
+  .qfull-wrap{display:grid!important}
+  .story,.card{background:#fff;border-color:var(--brand)}
+  li,.card,.role{break-inside:avoid}
+  a{color:var(--ink)}
+}
+
+.contact-line a{color:inherit;text-decoration:underline;text-underline-offset:2px}.contact-line a:hover{opacity:.8}
+.slide .qfull p:first-child::before{content:"\201C"}.slide .qfull p:last-child::after{content:"\201D"}.rec-all{margin:12px 0 0;text-align:center}.card-cta{display:flex;align-items:center;justify-content:center;min-height:110px;text-align:center}.card-cta a{color:var(--brand);font-weight:700;font-size:1.125rem;text-decoration:underline;text-underline-offset:3px}
+.recs .attr{text-align:right}.recs .attr span{display:block;text-align:right}
+section[aria-labelledby="h-exp"] ul.bullets>li{border-bottom:0}section[aria-labelledby="h-exp"] .story-wrap{margin-left:18px;border-top:1px solid var(--rule)}section[aria-labelledby="h-exp"] .story{margin:0 0 12px 0;border-radius:0 0 var(--radius) 0}section[aria-labelledby="h-exp"] ul.bullets>li:last-child .story-wrap:not(.open){border-top-color:transparent}
+section[aria-labelledby="h-exp"] .story-wrap{visibility:visible}section[aria-labelledby="h-exp"] .story-inner{transition:visibility .3s}section[aria-labelledby="h-exp"] .story-wrap:not(.open) .story-inner{visibility:hidden}
+section[aria-labelledby="h-exp"] .story-wrap{border-top:1px solid rgba(1,15,48,.07)}section[aria-labelledby="h-exp"] .role+.role{margin-top:26px;padding-top:22px;border-top:2px solid rgba(1,15,48,.45)}
+@media (min-width:641px){.role-head{flex-wrap:nowrap}.role-title{flex:1 1 auto;min-width:0;text-align:left}.role-meta{flex:0 0 auto;white-space:nowrap}}
+@media (min-width:1000px){.wrap{max-width:960px}}
+/* Dec 17: Recent Work Experience hover changes */
+section[aria-labelledby="h-exp"] .bullet:hover .btext{text-decoration:none}
+section[aria-labelledby="h-exp"] ul.bullets>li .story-wrap:not(.open){border-top-color:transparent}
+section[aria-labelledby="h-exp"] ul.bullets>li:hover .story-wrap:not(.open){border-top-color:rgba(1,15,48,.07)}
+@media print{section[aria-labelledby="h-exp"] ul.bullets>li .story-wrap{border-top-color:rgba(1,15,48,.07)}}
+/* Dec 17: Key Achievements bullets match Recent Work Experience */
+section[aria-labelledby="h-ka"] ul.bullets>li{border-bottom:0}section[aria-labelledby="h-ka"] .story-wrap{margin-left:32.8px;border-top:1px solid rgba(1,15,48,.07)}section[aria-labelledby="h-ka"] .story{margin:0 0 12px 0;border-radius:0 0 var(--radius) 0}
+section[aria-labelledby="h-ka"] .story-wrap{visibility:visible}section[aria-labelledby="h-ka"] .story-inner{transition:visibility .3s}section[aria-labelledby="h-ka"] .story-wrap:not(.open) .story-inner{visibility:hidden}
+section[aria-labelledby="h-ka"] .bullet:hover .btext{text-decoration:none}
+section[aria-labelledby="h-ka"] ul.bullets>li .story-wrap:not(.open){border-top-color:transparent}
+section[aria-labelledby="h-ka"] ul.bullets>li:hover .story-wrap:not(.open){border-top-color:rgba(1,15,48,.07)}
+@media print{section[aria-labelledby="h-ka"] ul.bullets>li .story-wrap{border-top-color:rgba(1,15,48,.07)}}
+/* Dec 17: lighter between-job dividers */
+section[aria-labelledby="h-exp"] .role+.role{border-top:1px solid rgba(1,15,48,.07)}
+.bullet,.bullet-static{padding-left:32.8px}.story{margin-left:32.8px}section[aria-labelledby="h-exp"] .story-wrap{margin-left:32.8px}.plain-list{padding-left:22px}.plain-list>li{padding-left:10.8px}
+.story p{margin:0 0 .55em}.story p:last-child{margin-bottom:0}
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <h1>Ilya Volodarsky</h1>
+    <p class="headline">Senior Growth Marketing Manager</p>
+    <p class="loc contact-line"><a href="tel:+13434626877">(343) 462-6877</a> &nbsp;|&nbsp; Ottawa, ON &nbsp;|&nbsp; <a href="mailto:volod.il@gmail.com">volod.il@gmail.com</a> &nbsp;|&nbsp; <a href="https://www.linkedin.com/in/ilya-volodarsky/" target="_blank" rel="noopener noreferrer">linkedin.com/in/ilya-volodarsky/</a></p>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="summary" aria-labelledby="h-summary">
+    <h2 id="h-summary">Summary</h2>
+    <p>Hands-on growth marketer with 9+ years in B2B SaaS, helping companies grow pipeline, convert trials to paying customers, and break into new markets, often on flat budgets. Runs integrated paid social and search, SEO/GEO/AEO, webinar and lifecycle email programs, and uses AI to scale output. Works closely with Sales, Product and Customer Success.</p>
+    <p>Technically minded and data-driven, but never short on unconventional ideas. Convinced that everything can be optimized, now increasingly with AI.</p>
+  </section>
+
+  <div class="toolbar">
+    <p class="hint">Tap a bullet with a chevron for the story behind it.</p>
+    <button type="button" class="btn-toggle" id="toggle-all" aria-label="Expand all bullets">Expand all</button>
+  </div>
+
+  <section aria-labelledby="h-ka">
+    <h2 id="h-ka">Key Achievements</h2>
+    <ul class="bullets">
+<li><button type="button" class="bullet" aria-expanded="false" aria-controls="story-1"><span class="btext">Raised free-trial-to-paid conversion by <span class="metric" data-final="41%" data-prefix="" data-value="41" data-decimals="0" data-suffix="%"><span class="sr-only">41%</span><span class="metric-vis" aria-hidden="true">41%</span></span> with automated onboarding journeys (AdScale).</span></button><div class="story-wrap" id="story-1"><div class="story-inner"><div class="story"><p>New users met the product through the free trial, so onboarding was built as a program with its own steps.</p><p>Sales and Customer Success co-built the flow: in-app notifications and guides tailored to each trial stage, backed by email nurturing and progress reports.</p></div></div></div></li>
+<li><button type="button" class="bullet" aria-expanded="false" aria-controls="story-2"><span class="btext">Cut repetitive task time by up to <span class="metric" data-final="80%" data-prefix="" data-value="80" data-decimals="0" data-suffix="%"><span class="sr-only">80%</span><span class="metric-vis" aria-hidden="true">80%</span></span> and produced 4x more assets with AI workflows (dominKnow).</span></button><div class="story-wrap" id="story-2"><div class="story-inner"><div class="story"><p>AI went into the work that took the most hours: research, first drafts, planning, and text and visual production.</p><p>Blog production runs through an n8n workflow of about 15 steps, starting from webinar and podcast transcripts and adding research and fact-checking.</p><p>An outline goes up for human approval and gets reworked until it is signed off, then drafts run through several passes under strict writing rules.</p></div></div></div></li>
+<li><button type="button" class="bullet" aria-expanded="false" aria-controls="story-3"><span class="btext">Grew pipeline opportunities <span class="metric" data-final="40%" data-prefix="" data-value="40" data-decimals="0" data-suffix="%"><span class="sr-only">40%</span><span class="metric-vis" aria-hidden="true">40%</span></span> YoY on a similar budget (Cybellum).</span></button><div class="story-wrap" id="story-3"><div class="story-inner"><div class="story"><p>Budget stayed close to the prior year, so the work went into rebuilding what already ran.</p><p>Demand generation was led overall across SEO, email nurturing, PPC, ABM and remarketing.</p><p>Pushing into medical device manufacturing on the same engine produced 2 multi-year enterprise deals, 2 POCs and 4 opportunities in 6 months.</p></div></div></div></li>
+<li><button type="button" class="bullet" aria-expanded="false" aria-controls="story-4"><span class="btext">Lifted MQL-to-SQL by <span class="metric" data-final="32%" data-prefix="" data-value="32" data-decimals="0" data-suffix="%"><span class="sr-only">32%</span><span class="metric-vis" aria-hidden="true">32%</span></span> and Lead-to-MQL by 21% with stage-based nurturing (dominKnow).</span></button><div class="story-wrap" id="story-4"><div class="story-inner"><div class="story"><p>Nurturing was segmented two ways: by the prospect's company category and by where they sat in the funnel.</p><p>Each path got its own automated sends, written for the question that stage raises.</p><p>Sales, Customer Success and Product co-built the flows, and the same segmentation produced industry-adapted sales sequences for the sales team.</p></div></div></div></li>
+</ul>
+  </section>
+
+  <section class="recs" aria-labelledby="h-recs">
+    <h2 id="h-recs">Recommendations</h2>
+    <div class="carousel" role="region" aria-roledescription="carousel" aria-label="LinkedIn recommendations">
+      <div class="viewport" id="rec-viewport" tabindex="0" aria-label="Recommendations, swipe or use arrow keys">
+      <div class="slide" role="group" aria-roledescription="slide" aria-label="1 of 4">
+        <figure style="margin:0"><div class="card">
+          <blockquote class="qfull" style="margin:0"><p>Ilya understands that pipeline is what drives everything else, and he treated building it as his core responsibility. He was always testing new approaches.</p></blockquote>
+          <figcaption class="attr">David Beaton <span>Director of Marketing, dominKnow</span></figcaption>
+        </div></figure>
+      </div>
+      <div class="slide" role="group" aria-roledescription="slide" aria-label="2 of 4" inert="" aria-hidden="true">
+        <figure style="margin:0"><div class="card">
+          <blockquote class="qfull" style="margin:0"><p>His strategic insights have been instrumental in enabling our company to reach new audiences… What sets Ilya apart is his ability to consistently deliver results.</p></blockquote>
+          <figcaption class="attr">David Leichner <span>Chief Marketing Officer, Cybellum</span></figcaption>
+        </div></figure>
+      </div>
+      <div class="slide" role="group" aria-roledescription="slide" aria-label="3 of 4" inert="" aria-hidden="true">
+        <figure style="margin:0"><div class="card">
+          <blockquote class="qfull" style="margin:0"><p>He brings a rare combination of strong execution and forward-thinking strategy.</p><p class="gap">He consistently looks ahead at industry trends and brings thoughtful recommendations.</p></blockquote>
+          <figcaption class="attr">Crystal Hawkins <span>Director of Sales, dominKnow</span></figcaption>
+        </div></figure>
+      </div>
+      <div class="slide" role="group" aria-roledescription="slide" aria-label="4 of 4" inert="" aria-hidden="true">
+        <div class="card card-cta">
+          <a href="https://www.linkedin.com/in/ilya-volodarsky/details/recommendations/" target="_blank" rel="noopener noreferrer">Read full recommendations</a>
+        </div>
+      </div>
+      </div>
+      <div class="cnav"><button type="button" class="arrow" id="rec-prev" aria-label="Previous recommendation"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 6l-6 6 6 6"/></svg></button><button type="button" class="dot" aria-label="Go to recommendation 1 of 4" aria-current="true"></button><button type="button" class="dot" aria-label="Go to recommendation 2 of 4" aria-current="false"></button><button type="button" class="dot" aria-label="Go to recommendation 3 of 4" aria-current="false"></button><button type="button" class="dot" aria-label="Go to recommendation 4 of 4" aria-current="false"></button><button type="button" class="arrow" id="rec-next" aria-label="Next recommendation"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 6l6 6-6 6"/></svg></button></div>
+    </div>
+    <p class="rec-all"><a href="https://www.linkedin.com/in/ilya-volodarsky/details/recommendations/" target="_blank" rel="noopener noreferrer">Read all recommendations on LinkedIn</a></p>
+  </section>
+
+  <section aria-labelledby="h-exp">
+    <h2 id="h-exp">Recent Work Experience</h2>
+    <article class="role">
+  <div class="role-head">
+    <h3 class="role-title">Demand Gen Manager → Marketing Manager at dominKnow (L&amp;D, SaaS B2B)</h3>
+    <span class="role-meta">Ottawa, ON · Feb 2024 – Nov 2026</span>
+  </div>
+  <p class="role-sub">(Promoted in Aug 2026)</p>
+  <p class="role-intro">Led full-funnel demand generation and GTM for a B2B learning platform, directing 4 agencies and contractors across SEO, content, research, video and web development.</p>
+  <ul class="bullets">
+<li><button type="button" class="bullet" aria-expanded="false" aria-controls="story-5"><span class="btext">Led SEO, GEO and AEO initiatives, growing site traffic 46% YoY and increasing self-attributed LLM search traffic by 23%, using llms.txt, schema markup, and front-loaded article structure.</span></button><div class="story-wrap" id="story-5"><div class="story-inner"><div class="story"><p>Site pages and blog articles were reworked one by one: meta titles and descriptions rewritten, internal linking rebuilt across the pages, heading hierarchy cut back to a single H1, and duplicate and broken links cleaned up.</p><p>Those same pages were then restructured for AI answer engines, with key information front-loaded through short intros, TL;DR sections and FAQs, followed by schema and structured data markup, an llms.txt file, and LLM-readable transcripts on podcast episode pages.</p><p>Agencies and contractors were directed across content, research and web development to carry the work through.</p></div></div></div></li>
+<li><button type="button" class="bullet" aria-expanded="false" aria-controls="story-6"><span class="btext">Ran a monthly webinar program end to end, delivering a 300% YoY increase in leads per event on average and a 20% YoY increase in engagement from contacts already in the database.</span></button><div class="story-wrap" id="story-6"><div class="story-inner"><div class="story"><p>One webinar a month, owned end to end: topic, presentations, guest selection and outreach, and the operational and technical side of running it.</p><p>Promotion mixed channels: email and organic social on LinkedIn, X and Reddit, with LinkedIn Ads, Reddit Ads, NetLine and third-party newsletters adding reach.</p><p>Leads per event were compared against the prior year and averaged across events, since results varied from webinar to webinar.</p></div></div></div></li>
+<li><button type="button" class="bullet" aria-expanded="false" aria-controls="story-7"><span class="btext">Led ABM (mostly LinkedIn Ads) across ~200 Sales-built target accounts on $2K/month, moving 12 leads to MQL and 4 to opportunity in three months.</span></button><div class="story-wrap" id="story-7"><div class="story-inner"><div class="story"><p>Target account lists were built with Sales, landing at roughly 200 accounts worked on a $2K monthly budget.</p><p>LinkedIn Ads carried most of the reach, with targeted ABM email nurturing running alongside for contacts already in the database.</p></div></div></div></li>
+<li><button type="button" class="bullet" aria-expanded="false" aria-controls="story-8"><span class="btext">Relaunched the IDIODC podcast, turning each recording into video snippets and blog posts, cutting prep time by 70% and lifting downloads 20% YoY.</span></button><div class="story-wrap" id="story-8"><div class="story-inner"><div class="story"><p>The podcast had been shut down, so the relaunch started with how episodes were prepared and reused.</p><p>Workflows turned each recording into short video clips and a written article, which cut most of the manual editing and drafting.</p><p>Guest connections made during the relaunch produced joint webinars and shared assets.</p></div></div></div></li>
+<li><div class="bullet-static"><span class="btext">Executed joint marketing campaigns with partners, including co-hosted partner webinars.</span></div></li>
+</ul>
+</article>
+<article class="role">
+  <div class="role-head">
+    <h3 class="role-title">Demand Generation Director at Cybellum (Cybersecurity, SaaS B2B)</h3>
+    <span class="role-meta">Israel · Apr 2021 – Feb 2024</span>
+  </div>
+  <p class="role-sub">(Acquired by LG Electronics in 2022)</p>
+  <p class="role-intro">Led multi-channel demand generation and GTM into new verticals, managing 4 agencies and contractors across SEO, web development, design, video and PPC support.</p>
+  <ul class="bullets">
+<li><button type="button" class="bullet" aria-expanded="false" aria-controls="story-9"><span class="btext">Scaled PPC across LinkedIn, Google and Reddit Ads with A/B and documented testing frameworks, lifting PPC MQLs by 80% while cutting cost per MQL by 33% in 5 months.</span></button><div class="story-wrap" id="story-9"><div class="story-inner"><div class="story"><p>Existing campaigns were reworked and new ones built across Google, LinkedIn, Twitter, Reddit, Quora, Capterra and TechTarget.</p><p>Irrelevant targeting was cut and tracking tightened, with remarketing run as its own layer behind the paid channels.</p></div></div></div></li>
+<li><button type="button" class="bullet" aria-expanded="false" aria-controls="story-10"><span class="btext">Built automated lead scoring, enrichment and segmentation (HubSpot + Salesforce), reducing manual lead management by 70% and disqualified MQLs by 23%.</span></button><div class="story-wrap" id="story-10"><div class="story-inner"><div class="story"><p>Behavioural signals came first: pages viewed, time on site, heavier weight on pricing and product pages, plus email opens and asset downloads.</p><p>Firmographics sat alongside them: company industry and country, person country, job title, seniority and whether a phone number was present, with lead stage fed into the same model.</p><p>Crossing the threshold flipped a contact to MQL, assigned them to a rep and sent that rep an alert email with the details.</p></div></div></div></li>
+<li><button type="button" class="bullet" aria-expanded="false" aria-controls="story-11"><span class="btext">Designed segmented, automated email nurturing and remarketing across the sales cycle with SDR, Sales and Product teams, improving Lead-to-SQL by 30% and SQL-to-Opportunity by 17%.</span></button><div class="story-wrap" id="story-11"><div class="story-inner"><div class="story"><p>Nurturing was segmented across the sales cycle and built with SDR, Sales and Product, so each send matched where the buyer sat in the sales cycle.</p><p>Remarketing ran behind it on LinkedIn Ads and Google Ads, keeping the same message in front of contacts who had already engaged.</p></div></div></div></li>
+<li><button type="button" class="bullet" aria-expanded="false" aria-controls="story-12"><span class="btext">Led technical and SEO aspects of a WordPress site redesign: no drop in rankings or traffic, and +36% unique visits in the next 3 months.</span></button><div class="story-wrap" id="story-12"><div class="story-inner"><div class="story"><p>Redirects were mapped before launch and QA ran across the migrated pages.</p><p>Tracking was verified after the switch, alongside the technical SEO work of site configuration and page speed.</p><p>Rankings and traffic held through the move, and unique visits grew in the three months that followed.</p></div></div></div></li>
+</ul>
+</article>
+<article class="role">
+  <div class="role-head">
+    <h3 class="role-title">Head of User Acquisition at Affilomania (FinTech, SaaS B2B/B2C)</h3>
+    <span class="role-meta">Israel · Dec 2019 – Apr 2021</span>
+  </div>
+  
+  <p class="role-intro">Built and scaled user acquisition for two niche B2B products plus B2C funnels for media/affiliate teams.</p>
+  <ul class="bullets">
+<li><button type="button" class="bullet" aria-expanded="false" aria-controls="story-13"><span class="btext">Tripled monthly qualified demo requests (+200%) in 4 months for two B2B products.</span></button><div class="story-wrap" id="story-13"><div class="story-inner"><div class="story"><p>Demand came from PPC on both products.</p><p>Site CRO, landing page optimization, and lead qualification and management improvements ran alongside it.</p></div></div></div></li>
+<li><button type="button" class="bullet" aria-expanded="false" aria-controls="story-14"><span class="btext">Led a team of 2 PPC specialists across Google Ads, Facebook Ads and native ads, growing qualified leads by 360%.</span></button><div class="story-wrap" id="story-14"><div class="story-inner"><div class="story"><p>Two PPC specialists ran the accounts day to day across Google Ads, Facebook Ads and native platforms.</p><p>Native meant Taboola, Outbrain, Yahoo Gemini and smaller networks, added on top of search and social.</p><p>Wider platform coverage lifted exposure to the company's offerings and qualified leads by 360%.</p></div></div></div></li>
+<li><button type="button" class="bullet" aria-expanded="false" aria-controls="story-15"><span class="btext">Optimized content, messaging, UI/UX and SEO for both product sites, increasing SEO traffic by 43% in 6 months and organic conversion rate by 30% in 2 months.</span></button><div class="story-wrap" id="story-15"><div class="story-inner"><div class="story"><p>Both product sites ran on WordPress, with SEO and CRO work done hands-on across both.</p><p>CRO reworked messaging, landing pages and inner pages, removing clutter to lift organic conversion.</p></div></div></div></li>
+<li><button type="button" class="bullet" aria-expanded="false" aria-controls="story-16"><span class="btext">Built and tested B2C acquisition funnels (landing pages, blogs, guest articles, emails) for paid campaigns.</span></button><div class="story-wrap" id="story-16"><div class="story-inner"><div class="story"><p>B2C funnels ran for the media and affiliate teams, built from landing pages, blogs, guest articles and email sets.</p><p>Those assets were used in PPC advertising activities.</p></div></div></div></li>
+</ul>
+</article>
+<article class="role">
+  <div class="role-head">
+    <h3 class="role-title">Head of Marketing at AdScale (AdTech, SaaS B2B)</h3>
+    <span class="role-meta">Israel · Sep 2017 – Nov 2019</span>
+  </div>
+  
+  <p class="role-intro">Built 0-to-1 GTM, marketing and sales strategy from scratch for a new AdTech SaaS product in EMEA and North America.</p>
+  <ul class="bullets">
+<li><button type="button" class="bullet" aria-expanded="false" aria-controls="story-17"><span class="btext">Launched and optimized PPC/SEO campaigns on listing platforms (Capterra, G2), contributing 38% of pipeline within 1 year.</span></button><div class="story-wrap" id="story-17"><div class="story-inner"><div class="story"><p>Listings were managed like landing pages, with content kept current on Capterra, G2 and GetApp.</p><p>Google Ads and Facebook Ads fed the same pipeline alongside the directories.</p></div></div></div></li>
+<li><button type="button" class="bullet" aria-expanded="false" aria-controls="story-18"><span class="btext">Built cold-email outreach and nurturing programs that generated 33% of all pipeline deals within 1 year.</span></button><div class="story-wrap" id="story-18"><div class="story-inner"><div class="story"><p>Outreach was built from scratch: market research first, then segmentation, setup and automation.</p><p>Nurturing was refined through optimization of those segments and automated flows.</p><p>Within a year those campaigns brought in 33% of all pipeline deals.</p></div></div></div></li>
+<li><button type="button" class="bullet" aria-expanded="false" aria-controls="story-19"><span class="btext">Delivered 1.3× ROI within 1.5 years on a new SaaS product's GTM in EMEA and North America.</span></button><div class="story-wrap" id="story-19"><div class="story-inner"><div class="story"><p>Marketing and sales strategy were built for EMEA and North America from scratch.</p><p>PPC across Google Ads, Facebook Ads and the product listing directories fed the top of the funnel, while cold outreach and nurturing carried the middle.</p></div></div></div></li>
+<li><button type="button" class="bullet" aria-expanded="false" aria-controls="story-20"><span class="btext">Set up acquisition funnels, tracking and reporting from scratch, and supported hiring and mentoring of Sales and Customer Success teams.</span></button><div class="story-wrap" id="story-20"><div class="story-inner"><div class="story"><p>Acquisition funnels, tracking, content and marcom, lead nurturing, and the sales pipeline were configured and set up from scratch.</p></div></div></div></li>
+</ul>
+</article>
+<article class="role">
+  <div class="role-head">
+    <h3 class="role-title">Earlier Digital Marketing Positions at various companies</h3>
+    <span class="role-meta">Israel · 2008 – 2017</span>
+  </div>
+  <p class="role-intro">Progressive PPC, SEO and analytics roles, including SEM &amp; Display Team Lead (Aditor/Playtika), leading 4 PPC managers and growing monthly ad budgets from $500K to $1.2M. Full experience details available on LinkedIn.</p>
+</article>
+  </section>
+
+  <section class="skills" aria-labelledby="h-skills">
+    <h2 id="h-skills">Core Skills &amp; Tools</h2>
+    <div class="skill-group"><h3>Demand Generation &amp; Channels</h3><p>PPC/SEM/Paid Social (LinkedIn Ads, Google Ads, Meta Ads, Reddit Ads, Microsoft Ads) • SEO/GEO/AEO • Webinars, Event Support &amp; Partner Co-Marketing • Email Marketing &amp; Marketing Communications • ABM • Conversion Optimization</p></div>
+<div class="skill-group"><h3>AI &amp; Automation</h3><p>AI-powered content, research &amp; planning workflows • n8n • Claude Cowork • Perplexity • Zapier • HubSpot Workflows</p></div>
+<div class="skill-group"><h3>Platforms &amp; Analytics</h3><p>HubSpot • Salesforce • Google Analytics • Google Tag Manager • Search Console • SEMrush • Looker Studio • MS Clarity • Hotjar • UTM Tracking Standards • Pipeline &amp; Attribution Reporting • Leadership Dashboards</p></div>
+<div class="skill-group"><h3>Marketing Strategy &amp; GTM</h3><p>GTM Strategy • Product Positioning • Market Penetration • Demand Generation</p></div>
+<div class="skill-group"><h3>Other</h3><p>Lead Scoring &amp; Segmentation • Marketing Operations • A/B &amp; Incrementality Testing • Budget Management • Agency &amp; Vendor Management • Team Leadership • Project Management (Asana, Monday.com, Jira)</p></div>
+  </section>
+
+  <section aria-labelledby="h-edu">
+    <h2 id="h-edu">Education &amp; Professional Development</h2>
+    <ul class="bullets">
+      <li><div class="bullet-static"><span class="btext"><a href="https://www.linkedin.com/in/ilya-volodarsky/details/certifications/" target="_blank" rel="noopener noreferrer">HubSpot Marketing certificates</a></span></div></li>
+      <li><div class="bullet-static"><span class="btext"><a href="https://www.linkedin.com/in/ilya-volodarsky/details/certifications/" target="_blank" rel="noopener noreferrer">Google Ads certificates</a></span></div></li>
+      <li><div class="bullet-static"><span class="btext"><a href="https://www.linkedin.com/in/ilya-volodarsky/details/certifications/" target="_blank" rel="noopener noreferrer">LinkedIn Ads certificates</a></span></div></li>
+      <li><div class="bullet-static"><span class="btext">Practical Engineer, Yoav Gera Sound School (2006 – 2009)</span></div></li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="h-lang">
+    <h2 id="h-lang">Languages</h2>
+    <p>ENGLISH – Fluent &nbsp;|&nbsp; HEBREW – Native &nbsp;|&nbsp; UKRAINIAN – Fluent &nbsp;|&nbsp; RUSSIAN – Native</p>
+  </section>
+
+  <section class="contact" aria-label="Contact">
+    <a class="cta" href="mailto:volod.il@gmail.com">Get in touch</a>
+  </section>
+</main>
+
+<script>
+
+(function(){
+  "use strict";
+  var reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* ---- bullet expanders ---- */
+  var bulletBtns=[].slice.call(document.querySelectorAll("button.bullet"));
+  function setBullet(btn,open){
+    btn.setAttribute("aria-expanded",open?"true":"false");
+    var panel=document.getElementById(btn.getAttribute("aria-controls"));
+    if(panel){panel.classList.toggle("open",open);}
+  }
+  bulletBtns.forEach(function(b){b.addEventListener("click",function(){setBullet(b,b.getAttribute("aria-expanded")!=="true");syncAll();});});
+  var all=document.getElementById("toggle-all");
+  function syncAll(){
+    if(!all)return;
+    var allOpen=bulletBtns.every(function(b){return b.getAttribute("aria-expanded")==="true";});
+    all.textContent=allOpen?"Collapse all":"Expand all";
+    all.setAttribute("aria-label",allOpen?"Collapse all bullets":"Expand all bullets");
+  }
+  if(all){all.addEventListener("click",function(){
+    var open=!bulletBtns.every(function(b){return b.getAttribute("aria-expanded")==="true";});
+    bulletBtns.forEach(function(b){setBullet(b,open);});syncAll();});}
+
+  /* ---- quote carousel ---- */
+  var vp=document.getElementById("rec-viewport");
+  if(vp){
+    var slides=[].slice.call(vp.querySelectorAll(".slide"));
+    var dots=[].slice.call(document.querySelectorAll(".dot"));
+    var prev=document.getElementById("rec-prev"),next=document.getElementById("rec-next");
+    var cur=0;
+    function setQuote(btn,open){
+      btn.setAttribute("aria-expanded",open?"true":"false");
+      var p=document.getElementById(btn.getAttribute("aria-controls"));if(p)p.classList.toggle("open",open);
+    }
+    [].slice.call(vp.querySelectorAll(".qtoggle")).forEach(function(b){
+      b.addEventListener("click",function(){setQuote(b,b.getAttribute("aria-expanded")!=="true");});
+    });
+    function update(i){
+      if(i!==cur){ /* collapse the quote we left so the carousel height stays tidy */
+        var old=slides[cur].querySelector(".qtoggle");if(old)setQuote(old,false);
+      }
+      cur=i;
+      slides.forEach(function(s,k){if(k===i){s.removeAttribute("inert");s.removeAttribute("aria-hidden");}else{s.setAttribute("inert","");s.setAttribute("aria-hidden","true");}});
+      dots.forEach(function(d,k){d.setAttribute("aria-current",k===i?"true":"false");});
+      if(prev)prev.disabled=i===0;if(next)next.disabled=i===slides.length-1;
+    }
+    var ticking=false;
+    vp.addEventListener("scroll",function(){
+      if(ticking)return;ticking=true;
+      requestAnimationFrame(function(){ticking=false;var i=Math.round(vp.scrollLeft/vp.clientWidth);i=Math.max(0,Math.min(slides.length-1,i));if(i!==cur)update(i);});
+    },{passive:true});
+    function go(i){
+      i=Math.max(0,Math.min(slides.length-1,i));
+      vp.scrollTo({left:i*vp.clientWidth,behavior:reduce?"auto":"smooth"});
+      update(i);
+    }
+    if(prev)prev.addEventListener("click",function(){go(cur-1);});
+    if(next)next.addEventListener("click",function(){go(cur+1);});
+    dots.forEach(function(d,k){d.addEventListener("click",function(){go(k);});});
+    vp.addEventListener("keydown",function(e){
+      if(e.target!==vp)return;
+      if(e.key==="ArrowRight"){e.preventDefault();go(cur+1);}
+      if(e.key==="ArrowLeft"){e.preventDefault();go(cur-1);}
+    });
+    window.addEventListener("resize",function(){vp.scrollTo({left:cur*vp.clientWidth,behavior:"auto"});});
+    update(0);
+  }
+
+  /* ---- count-up metrics (real values are already in the HTML) ---- */
+  var metrics=[].slice.call(document.querySelectorAll(".metric"));
+  function finish(m){var v=m.querySelector(".metric-vis");if(v)v.textContent=m.getAttribute("data-final");m.setAttribute("data-done","1");}
+  function fmt(n,dec,comma){
+    var s=n.toFixed(dec);
+    if(comma){var parts=s.split(".");parts[0]=parts[0].replace(/\B(?=(\d{3})+(?!\d))/g,",");s=parts.join(".");}
+    return s;
+  }
+  function zero(m){
+    var v=m.querySelector(".metric-vis");if(!v)return;
+    v.textContent=m.getAttribute("data-prefix")+fmt(0,+m.getAttribute("data-decimals"),m.hasAttribute("data-comma"))+m.getAttribute("data-suffix");
+  }
+  function run(m){
+    if(m.getAttribute("data-done"))return;
+    m.setAttribute("data-done","1");
+    var v=m.querySelector(".metric-vis");
+    var target=parseFloat(m.getAttribute("data-value")),dec=+m.getAttribute("data-decimals"),comma=m.hasAttribute("data-comma");
+    var pre=m.getAttribute("data-prefix"),suf=m.getAttribute("data-suffix");
+    var dur=750,t0=null;
+    function step(t){
+      if(t0===null)t0=t;
+      var p=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-p,3);
+      if(p<1){v.textContent=pre+fmt(target*e,dec,comma)+suf;requestAnimationFrame(step);}
+      else{v.textContent=m.getAttribute("data-final");}
+    }
+    requestAnimationFrame(step);
+  }
+  if(!reduce&&"IntersectionObserver" in window){
+    metrics.forEach(zero);
+    var io=new IntersectionObserver(function(entries){
+      entries.forEach(function(en){if(en.isIntersecting){io.unobserve(en.target);run(en.target);}});
+    },{threshold:0.6});
+    metrics.forEach(function(m){io.observe(m);});
+  }
+  window.addEventListener("beforeprint",function(){metrics.forEach(finish);});
+  if(window.matchMedia){var mq=window.matchMedia("print");if(mq.addListener)mq.addListener(function(e){if(e.matches)metrics.forEach(finish);});}
+})();
+
+</script>
+</body>
+</html>
